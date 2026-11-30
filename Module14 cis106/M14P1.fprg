@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Employee Bonus Class"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-30 11:34:13 AM"/>
+        <attribute name="created" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTEtMzA7MTE6MzM6MDIgQU07MjkwNQ=="/>
+        <attribute name="edited" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTEtMzA7MTE6MzQ6MTMgQU07MTszMDE2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="first" type="String" array="False" size=""/>
+            <declare name="last" type="String" array="False" size=""/>
+            <declare name="pay" type="Real" array="False" size=""/>
+            <declare name="email" type="String" array="False" size=""/>
+            <declare name="bonusRate" type="Real" array="False" size=""/>
+            <declare name="bonus" type="Real" array="False" size=""/>
+            <assign variable="first" expression="&quot;Corey&quot;"/>
+            <assign variable="last" expression="&quot;Schafer&quot;"/>
+            <assign variable="pay" expression="50000"/>
+            <assign variable="email" expression="first &amp; &quot;.&quot; &amp; last &amp; &quot;@company.com&quot;"/>
+            <output expression="&quot;Employee: &quot; &amp; FullName(first, last)" newline="True"/>
+            <output expression="&quot;Email: &quot; &amp; email" newline="True"/>
+            <output expression="&quot;Salary: $&quot; &amp; ToFixed(pay, 2)" newline="True"/>
+            <output expression="&quot;Enter bonus rate (e.g., 0.10 for 10%):&quot;" newline="True"/>
+            <input variable="bonusRate"/>
+            <assign variable="bonus" expression="ComputeBonus(bonusRate, pay)"/>
+            <output expression="&quot;Bonus: $&quot; &amp; ToFixed(bonus, 2)" newline="True"/>
+        </body>
+    </function>
+    <function name="ComputeBonus" type="Real" variable="bonus">
+        <parameters>
+            <parameter name="rate" type="Real" array="False"/>
+            <parameter name="salary" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="bonus" type="Real" array="False" size=""/>
+            <assign variable="bonus" expression="rate * salary"/>
+        </body>
+    </function>
+    <function name="FullName" type="String" variable="name">
+        <parameters>
+            <parameter name="first" type="String" array="False"/>
+            <parameter name="last" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="name" type="String" array="False" size=""/>
+            <assign variable="name" expression="first &amp; &quot; &quot; &amp; last"/>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Student Tuition Class"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-30 11:42:06 AM"/>
+        <attribute name="created" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTEtMzA7MTE6Mzk6MjcgQU07MjkxOA=="/>
+        <attribute name="edited" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTEtMzA7MTE6NDI6MDYgQU07MTszMDE3"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="firstName" type="String" array="False" size=""/>
+            <declare name="lastName" type="String" array="False" size=""/>
+            <declare name="districtCode" type="String" array="False" size=""/>
+            <declare name="enrolledCredits" type="Real" array="False" size=""/>
+            <declare name="tuition" type="Real" array="False" size=""/>
+            <assign variable="firstName" expression="&quot;Alice&quot;"/>
+            <assign variable="lastName" expression="&quot;Johnson&quot;"/>
+            <assign variable="districtCode" expression="&quot;I&quot;"/>
+            <assign variable="enrolledCredits" expression="12"/>
+            <assign variable="tuition" expression="ComputeTuition(districtCode, enrolledCredits)"/>
+            <output expression="&quot;Student: &quot; &amp; firstName &amp; &quot; &quot; &amp; lastName" newline="True"/>
+            <output expression="&quot;District Code: &quot; &amp; districtCode" newline="True"/>
+            <output expression="&quot;Enrolled Credits: &quot; &amp; enrolledCredits" newline="True"/>
+            <output expression="&quot;Tuition Owed: $&quot; &amp; ToFixed(tuition, 2)" newline="True"/>
+            <output expression="&quot;-------------------------&quot;" newline="True"/>
+            <assign variable="firstName" expression="&quot;Bob&quot;"/>
+            <assign variable="lastName" expression="&quot;Smith&quot;"/>
+            <assign variable="districtCode" expression="&quot;O&quot;"/>
+            <assign variable="enrolledCredits" expression="9"/>
+            <assign variable="tuition" expression="ComputeTuition(districtCode, enrolledCredits)"/>
+            <output expression="&quot;Student: &quot; &amp; firstName &amp; &quot; &quot; &amp; lastName" newline="True"/>
+            <output expression="&quot;District Code: &quot; &amp; districtCode" newline="True"/>
+            <output expression="&quot;Enrolled Credits: &quot; &amp; enrolledCredits" newline="True"/>
+            <output expression="&quot;Tuition Owed: $&quot; &amp; ToFixed(tuition, 2)" newline="True"/>
+        </body>
+    </function>
+    <function name="ComputeTuition" type="Real" variable="tuition">
+        <parameters>
+            <parameter name="districtCode" type="String" array="False"/>
+            <parameter name="enrolledCredits" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="tuition" type="Real" array="False" size=""/>
+            <if expression="districtCode == &quot;I&quot; || districtCode == &quot;i&quot;">
+                <then>
+                    <assign variable="tuition" expression="enrolledCredits * 250.00"/>
+                </then>
+                <else>
+                    <assign variable="tuition" expression="enrolledCredits * 500.00"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
